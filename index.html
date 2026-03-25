@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sébastien Fonrose — Naturopathe · Action Sport Physio</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --teal: #1E6F8A;
+  --teal2: #155A72;
+  --lime: #8DB829;
+  --lime2: #6B9020;
+  --dark: #1A1A2E;
+  --grey: #555;
+  --light: #F4F9FB;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--light);
+  color: var(--dark);
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--teal);
+  padding: 0;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+.header-inner {
+  max-width: 680px; margin: 0 auto;
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+}
+.header h1 { color: white; font-size: 1rem; font-weight: 700; }
+.header p  { color: #C8E8F2; font-size: 0.7rem; }
+.lime-bar { height: 5px; background: var(--lime); }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--teal2) 0%, var(--teal) 100%);
+  color: white;
+  text-align: center;
+  padding: 48px 24px 56px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute; right: -30px; top: -30px;
+  width: 200px; height: 200px;
+  border: 40px solid rgba(255,255,255,0.06);
+  border-radius: 50%;
+}
+.hero-avatar {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: var(--lime);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+  font-size: 2rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.hero h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 6px; }
+.hero .role {
+  color: var(--lime);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.hero .clinic { color: #C8E8F2; font-size: 0.8rem; margin-bottom: 20px; }
+
+.btn-rdv {
+  display: inline-block;
+  background: var(--lime);
+  color: white;
+  font-weight: 800;
+  font-size: 1.05rem;
+  padding: 15px 36px;
+  border-radius: 50px;
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: pulse-btn 2s ease-in-out infinite;
+}
+.btn-rdv:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,0.35); }
+@keyframes pulse-btn {
+  0%,100% { box-shadow: 0 6px 20px rgba(141,184,41,0.4); }
+  50%      { box-shadow: 0 6px 32px rgba(141,184,41,0.7); }
+}
+
+/* ── BILAN ACCROCHE ── */
+.bilan-banner {
+  background: var(--lime);
+  color: white;
+  text-align: center;
+  padding: 16px 24px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* ── SECTION ── */
+.section {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 36px 24px;
+}
+.section-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--teal);
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--lime);
+}
+
+/* ── SERVICES ── */
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.service-card {
+  background: white;
+  border-radius: 12px;
+  padding: 18px 16px;
+  border-left: 4px solid var(--lime);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+}
+.service-card .icon { font-size: 1.5rem; margin-bottom: 8px; }
+.service-card h3 { font-size: 0.82rem; font-weight: 700; color: var(--teal); margin-bottom: 4px; }
+.service-card p  { font-size: 0.72rem; color: var(--grey); line-height: 1.5; }
+
+/* ── STORY ── */
+.story-blocks { display: flex; flex-direction: column; gap: 16px; }
+.story-block {
+  background: white;
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  border-top: 3px solid var(--teal);
+  position: relative;
+}
+.story-block h3 {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--lime2);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.story-block p { font-size: 0.8rem; color: var(--grey); line-height: 1.65; }
+
+/* ── TAGLINE ── */
+.tagline {
+  background: var(--teal);
+  color: white;
+  text-align: center;
+  padding: 28px 24px;
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.tagline strong { color: var(--lime); font-style: normal; }
+
+/* ── CTA FINAL ── */
+.cta-section {
+  background: white;
+  text-align: center;
+  padding: 40px 24px;
+  box-shadow: 0 -2px 20px rgba(0,0,0,0.06);
+}
+.cta-section h2 { color: var(--teal); font-size: 1.2rem; margin-bottom: 8px; }
+.cta-section p  { color: var(--grey); font-size: 0.82rem; margin-bottom: 24px; }
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+.contact-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--dark);
+  font-weight: 600;
+}
+.contact-item a {
+  color: var(--teal);
+  text-decoration: none;
+}
+
+/* ── FOOTER ── */
+.footer {
+  background: var(--teal2);
+  color: #C8E8F2;
+  text-align: center;
+  padding: 20px;
+  font-size: 0.72rem;
+}
+.footer strong { color: var(--lime); }
+
+@media (max-width: 480px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .hero h2 { font-size: 1.3rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div>
+      <h1>Action Sport Physio</h1>
+      <p>Santé et mieux-être · 7893 Boul. Saint-Laurent, Montréal</p>
+    </div>
+    <div style="color:#8DB829;font-size:1.4rem;">🌿</div>
+  </div>
+  <div class="lime-bar"></div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-avatar">🌿</div>
+  <h2>Sébastien Fonrose</h2>
+  <div class="role">Naturopathe</div>
+  <div class="clinic">Clinique Action Sport Physio · Montréal</div>
+  <a href="tel:+15145578602" class="btn-rdv">📞 Prendre rendez-vous</a>
+</div>
+
+<!-- BILAN ACCROCHE -->
+<div class="bilan-banner">
+  ✦ Découvrez votre Bilan Énergétique Personnalisé ✦
+</div>
+
+<!-- SERVICES -->
+<div style="background:var(--light);">
+  <div class="section">
+    <div class="section-title">Mes services</div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="icon">⚡</div>
+        <h3>Bilan Énergétique Personnalisé</h3>
+        <p>Analyse complète de votre état de santé global pour identifier vos déséquilibres énergétiques.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">🌿</div>
+        <h3>Analyse Globale</h3>
+        <p>Évaluation intégrative de votre santé physique, digestive et émotionnelle.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">🔬</div>
+        <h3>Équilibre Digestif</h3>
+        <p>Protocoles personnalisés pour retrouver un microbiote sain et une digestion optimale.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">🎯</div>
+        <h3>Approche Personnalisée</h3>
+        <p>Chaque protocole est unique, adapté à votre profil, vos objectifs et votre style de vie.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">🌲</div>
+        <h3>Retraites Bien-Être</h3>
+        <p>Retraites de détox et reconnexion à la nature dans les Laurentides.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">💊</div>
+        <h3>Supplémentation Ciblée</h3>
+        <p>Recommandations précises en phytothérapie et micronutrition selon vos besoins réels.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STORYTELLING -->
+<div style="background:#EAF4F0;">
+  <div class="section">
+    <div class="section-title">Mon parcours</div>
+    <div class="story-blocks">
+      <div class="story-block">
+        <h3>Du luxe au naturel</h3>
+        <p>Originaire de la Martinique, j'ai excellé dans le retail haut de gamme à Montréal — soirées VIP, collections exclusives, clientèle fortunée. Un succès apparent qui masquait un manque profond de connexion à mes racines caribéennes et à la nature.</p>
+      </div>
+      <div class="story-block">
+        <h3>Le déclic</h3>
+        <p>Un malaise inexpliqué lors d'une vente m'a conduit vers un naturopathe avant-gardiste. Sceptique au départ, j'ai été bouleversé par son approche alliant sagesse ancestrale et technologie de pointe. Ma vitalité retrouvée a tout changé.</p>
+      </div>
+      <div class="story-block">
+        <h3>La transformation</h3>
+        <p>J'ai quitté le monde du luxe pour me former à la naturopathie, en intégrant des outils d'analyse avancés permettant une lecture précise et complète de l'état de santé — ma reconversion la plus audacieuse et la plus gratifiante.</p>
+      </div>
+      <div class="story-block">
+        <h3>Mon approche unique</h3>
+        <p>Aujourd'hui à la clinique Action Sport Physio, j'allie mon expertise du service haut de gamme à une naturopathie innovante. Chaque protocole est aussi exclusif qu'une pièce de haute couture — conçu uniquement pour vous.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAGLINE -->
+<div class="tagline">
+  <strong>« Du luxe matériel à la richesse du bien-être »</strong><br>
+  Santé optimale, sur mesure, à la pointe de l'innovation.
+</div>
+
+<!-- CTA FINAL -->
+<div class="cta-section">
+  <h2>Prenez rendez-vous dès aujourd'hui</h2>
+  <p>Découvrez votre Bilan Énergétique Personnalisé à la clinique Action Sport Physio</p>
+  <a href="tel:+15145578602" class="btn-rdv" style="display:inline-block;margin-bottom:12px;">
+    📞 514 557-8602
+  </a>
+  <div class="contact-info">
+    <div class="contact-item">
+      ✉️ <a href="mailto:sfonrose17@gmail.com">sfonrose17@gmail.com</a>
+    </div>
+    <div class="contact-item">
+      📍 7893 Boul. Saint-Laurent, Montréal
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <strong>Action Sport Physio</strong> · Clinique officielle des Alouettes de Montréal · Champions 2023<br>
+  Sébastien Fonrose · Naturopathe · actionsportphysio.com
+</div>
+
+</body>
+</html>
